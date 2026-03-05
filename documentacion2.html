@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metodologías de Desarrollo de SW</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 40px;
+            color: #333;
+            text-align: center;
+            background-color: #fff;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        p.description {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            margin-bottom: 60px;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid #ddd;
+            margin: 50px 0;
+        }
+
+        /* Botones de Metodologías */
+        .button-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .btn-met {
+            padding: 12px 0;
+            width: 230px;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-weight: 500;
+            font-size: 1rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .btn-met:hover {
+            opacity: 0.85;
+        }
+
+        .cascada { background-color: #007bff; }
+        .modelo-v { background-color: #6c757d; }
+        .agiles { background-color: #198754; }
+        .scrum { background-color: #dc3545; }
+        .kanban { background-color: #ffc107; color: black; }
+        .xp { background-color: #0dcaf0; }
+        .hibridas { background-color: #212529; }
+
+        /* Estilos de la segunda parte */
+        .link-title {
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .btn-outline {
+            display: inline-block;
+            padding: 8px 30px;
+            border: 1px solid #007bff;
+            border-radius: 5px;
+            color: #007bff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+        }
+
+        .input-prompt {
+            font-size: 1.6rem;
+            font-weight: 500;
+            margin-top: 40px;
+        }
+
+        .example-text {
+            font-size: 1.6rem;
+            font-weight: 400;
+            margin: 25px 0;
+        }
+
+        .student-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        /* ESTILOS DE LA VENTANA MODAL (EMERGENTE) */
+        .modal {
+            display: none; /* Oculta por defecto */
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.5); /* Fondo semitransparente */
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Contenido de la modal (fondo blanco) */
+        .modal-content {
+            background-color: #fefefe;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 900px; /* Ancho máximo de la ventana */
+            border-radius: 8px;
+            position: relative;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        /* Botón de cerrar (x) */
+        .close {
+            color: #aaa;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+        }
+
+        /* Imagen dentro de la modal */
+        #modal-img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Metodologías de Desarrollo de SW</h1>
+        <h2>¿Qué es una metodología de desarrollo de software?</h2>
+        
+        <p class="description">
+            Las metodologías de desarrollo de software son un conjunto de técnicas y métodos organizativos que se aplican para diseñar soluciones de software informático. El objetivo de las distintas metodologías es el de intentar organizar los equipos de trabajo para que estos desarrollen las funciones de un programa de la mejor manera posible.
+        </p>
+
+        <h1 class="section-title">Tipos de Metodologías</h1>
+
+        <div class="button-grid">
+            <button class="btn-met cascada" onclick="openModal('vista_cascada.png')">Cascada</button>
+            <button class="btn-met modelo-v" onclick="openModal('vista_modelo_v.png')">Modelo V</button>
+            <button class="btn-met agiles" onclick="openModal('vista_agiles.png')">Ágiles</button>
+            <button class="btn-met scrum" onclick="openModal('vista_scrum.png')">Scrum</button>
+        </div>
+        <div class="button-grid">
+            <button class="btn-met kanban" onclick="openModal('vista_kanban.png')">Kanban</button>
+            <button class="btn-met xp" onclick="openModal('vista_xp.png')">XP</button>
+            <button class="btn-met hibridas" onclick="openModal('vista_hibridas.png')">Híbridas</button>
+        </div>
+
+        <hr>
+
+        <h3 class="link-title">Link a Tablero de Trabajo</h3>
+        <a href="#" class="btn-outline">---- JIRA ----</a>
+
+        <hr>
+
+        <div style="margin-top: 50px;">
+            <a href="index.html" class="btn-outline">---- REGRESAR MENÚ PRINCIPAL ----</a>
+            
+            
+            <p class="example-text">" HAZLO AUNQUE TENGAS MIEDO "</p>
+            
+            <p class="student-name">Alumno: Jonathan Rene Guerrero Flores</p>
+        </div>
+    </div>
+
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <img id="modal-img" src="" alt="Vista de Metodología">
+        </div>
+    </div>
+
+    <script>
+        // Obtener la modal
+        var modal = document.getElementById("myModal");
+
+        // Obtener la imagen dentro de la modal
+        var modalImg = document.getElementById("modal-img");
+
+        // Función para abrir la modal y cargar la imagen
+        function openModal(imageSrc) {
+            modal.style.display = "flex"; // Usamos flex para centrarla
+            modalImg.src = imageSrc;
+        }
+
+        // Función para cerrar la modal
+        function closeModal() {
+            modal.style.display = "none";
+        }
+
+        // Cerrar la modal si el usuario hace clic fuera del contenido blanco
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+
+</body>
+</html>
