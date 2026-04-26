@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Evaluación Parcial 1 - Jonathan Guerrero</title>
+    <title>Evaluación - Jonathan Guerrero</title>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
     <style>
-        
         body {
             margin: 0;
             padding: 0;
@@ -20,13 +20,13 @@
             text-align: center;
         }
 
-        
         .avatar {
             width: 160px; 
+            border-radius: 50%; /* Esto hará que tu foto se vea circular como en Google */
             margin-bottom: 25px;
+            object-fit: cover;
         }
 
-        
         h1 {
             font-size: 3.5rem;
             margin: 0;
@@ -40,15 +40,14 @@
             font-weight: 700;
         }
 
-        
         .links-container {
             display: flex;
             flex-direction: column;
             gap: 20px;
+            margin-bottom: 30px;
         }
 
-        
-        a {
+        .links-container a {
             color: #00adb5; 
             text-decoration: none;
             font-size: 1.2rem;
@@ -58,31 +57,132 @@
             transition: color 0.3s ease;
         }
 
-        a:hover {
+        .links-container a:hover {
             color: #00fff2;
             text-decoration: underline;
+        }
+
+        .google-btn {
+            background-color: #ffffff;
+            color: #000000;
+            display: inline-flex;
+            align-items: center;
+            padding: 10px 15px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        /* Estilos Parcial 3 */
+        .btn-parcial3 {
+            background-color: #ffffff;
+            color: #222831;
+            padding: 8px 15px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: bold;
+            border-radius: 2px;
+            border: none;
+            margin-bottom: 12px;
+            width: 300px; /* Ancho fijo para que se vean iguales */
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .hidden {
+            display: none;
         }
     </style>
 </head>
 <body>
 
-    <img src="FotoMia2.jpeg" alt="Jonathan" class="avatar">
+    <div id="login-section">
+        <img src="FotoMia2.jpeg" alt="Jonathan" class="avatar">
+        <h1>ANÁLISIS Y DISEÑO DE SOFTWARE</h1>
+        <h2>Alumno(a): Jonathan Rene Guerrero Flores</h2>
 
-    <h1>ANÁLISIS Y DISEÑO DE SOFTWARE</h1>
-    <h2>Alumno(a): Jonathan Rene Guerrero Flores</h2>
+        <div class="links-container">
+            <a href="https://www.linkedin.com/in/jonathan-rene-guerrero-flores-7a90b03ab/" target="_blank">LINKED IN DE MI PROFILE</a>
+            <a href="documentacion.html">DOCUMENTACION PARCIAL 1</a>
+            <a href="documentacion2.html">DOCUMENTACION PARCIAL 2</a>
+        </div>
 
-    <div class="links-container">
-        <a href="https://www.linkedin.com/in/jonathan-rene-guerrero-flores-7a90b03ab/" target="_blank">
-            LINKED IN DE MI PROFILE
-        </a>
+        <div id="g_id_onload"
+             data-client_id="TU_CLIENT_ID_AQUI.apps.googleusercontent.com"
+             data-callback="handleCredentialResponse"
+             data-auto_prompt="false">
+        </div>
 
-        <a href="documentacion.html">
-            DOCUMENTACION PARCIAL 1
-        </a>
-
-        <a href="documentacion2.html">
-            DOCUMENTACION PARCIAL 2
+        <button onclick="abrirGoogle()" class="google-btn">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google" style="width:18px; height:18px; margin-right:10px;">
+            Iniciar sesión con Google
+        </button>
     </div>
+
+    <div id="welcome-section" class="hidden">
+        <img id="user-photo" src="FotoMia2.jpeg" alt="Jonathan" class="avatar">
+        <h1 id="user-name">Bienvenido(a), Jonathan Rene Guerrero Flores</h1>
+        <h2 style="margin-bottom: 20px;">EVALUACIÓN PARCIAL 3</h2>
+
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 5px;">
+            <a href="ERSDoc.pdf" download="ERS_HarmanSoul_JonathanGuerrero.pdf" class="btn-parcial3" style="display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            DESCARGAR DOCUMENTO ERS DEL PROYECTO
+            </a>
+            
+            <a href="https://trello.com/b/lBMAhZ7T/mi-tablero-de-trello" target="_blank" class="btn-parcial3" style="display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            TABLERO TRELLO PROYECTO
+            </a>
+            <button onclick="cerrarSesion()" class="btn-parcial3">CERRAR SESIÓN PARCIAL 3</button>
+        </div>
+    </div>
+
+    <script>
+        // 3. FUNCIÓN PARA MANEJAR LA RESPUESTA REAL DE GOOGLE
+        function handleCredentialResponse(response) {
+            const responsePayload = decodeJwtResponse(response.credential);
+            
+            // Actualizamos la interfaz con datos reales de Google
+            document.getElementById('user-name').innerText = "Bienvenido(a), " + responsePayload.name;
+            document.getElementById('user-photo').src = responsePayload.picture;
+            
+            // Cambiamos de sección
+            document.getElementById('login-section').classList.add('hidden');
+            document.getElementById('welcome-section').classList.remove('hidden');
+        }
+
+        function decodeJwtResponse(token) {
+            let base64Url = token.split('.')[1];
+            let base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+            return JSON.parse(window.atob(base64));
+        }
+
+        function abrirGoogle() {
+            // Lógica original de ventana emergente mantenida
+            const url = "https://accounts.google.com/v3/signin/identifier?continue=https%3A%2F%2Fwww.google.com&hl=es&flowName=GlifWebSignIn&flowEntry=AddSession";
+            const specs = "width=500,height=600,left=450,top=100";
+            const win = window.open(url, "GoogleLogin", specs);
+
+            const checkWindow = setInterval(() => {
+                if (win.closed) {
+                    clearInterval(checkWindow);
+                    // Si se cierra manualmente, se puede disparar el cambio como respaldo
+                    document.getElementById('login-section').classList.add('hidden');
+                    document.getElementById('welcome-section').classList.remove('hidden');
+                }
+            }, 500);
+        }
+
+        function cerrarSesion() {
+            document.getElementById('welcome-section').classList.add('hidden');
+            document.getElementById('login-section').classList.remove('hidden');
+            // Opcional: recargar para limpiar sesión
+            location.reload(); 
+        }
+    </script>
 
 </body>
 </html>
